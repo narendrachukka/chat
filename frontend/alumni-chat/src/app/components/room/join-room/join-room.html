@@ -1,0 +1,26 @@
+<div class="join-room-container">
+  <mat-card class="join-room-card">
+    <mat-card-title>Join Chat Room</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="joinForm" (ngSubmit)="onSubmit()">
+        <mat-form-field class="form-field">
+          <mat-label>Room Code</mat-label>
+          <input matInput formControlName="code" placeholder="Enter 6-digit code" maxlength="6">
+          <mat-error *ngIf="joinForm.get('code')?.hasError('required')">
+            Room code is required
+          </mat-error>
+          <mat-error *ngIf="joinForm.get('code')?.hasError('minlength') || joinForm.get('code')?.hasError('maxlength')">
+            Room code must be 6 characters
+          </mat-error>
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-button routerLink="/rooms/create">Create Room</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="!joinForm.valid">
+            Join Room
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

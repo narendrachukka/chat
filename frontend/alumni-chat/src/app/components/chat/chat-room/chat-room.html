@@ -1,0 +1,52 @@
+<div class="chat-container">
+  <mat-card class="chat-header">
+    <h2>Chat Room</h2>
+  </mat-card>
+
+  @if (isLoading) {
+    <app-loading-spinner message="Loading messages..."></app-loading-spinner>
+  } @else {
+    <div class="messages-container" #messagesContainer>
+      @if (messages.length === 0) {
+        <div class="no-messages">
+          <p>No messages yet. Start the conversation!</p>
+        </div>
+      } @else {
+        <mat-card *ngFor="let message of messages"
+                  class="message"
+                  [ngClass]="{'own-message': isOwnMessage(message), 'other-message': !isOwnMessage(message)}">
+          <mat-card-header>
+            <mat-card-title>{{ isOwnMessage(message) ? 'You' : 'Other User' }}</mat-card-title>
+            <mat-card-subtitle>{{ message.createdAt | date:'short' }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ message.text }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    <div class="message-input-container">
+      <form [formGroup]="messageForm" (ngSubmit)="sendMessage()">
+        <mat-form-field class="message-input">
+          <mat-label>Type a message</mat-label>
+          <input matInput 
+                 formControlName="message" 
+                 placeholder="Type your message here..." 
+                 [disabled]="isSending"
+                 (keyup.enter)="sendMessage()">
+        </mat-form-field>
+        <button mat-raised-button 
+                color="primary" 
+                type="submit" 
+                [disabled]="!messageForm.valid || isSending">
+          @if (isSending) {
+            Sending...
+          } @else {
+            Send
+          }
+        </button>
+      </form>
+    </div>
+  }
+</div>

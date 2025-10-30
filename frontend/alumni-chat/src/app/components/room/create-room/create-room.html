@@ -1,0 +1,14 @@
+<div class="create-room-container">
+  <mat-card class="create-room-card">
+    <mat-card-title>Create Chat Room</mat-card-title>
+    <mat-card-content>
+      <p>Create a new private chat room and share the code with others to join.</p>
+    </mat-card-content>
+    <mat-card-actions class="actions">
+      <button mat-button routerLink="/rooms/join">Join Room</button>
+      <button mat-raised-button color="primary" (click)="createRoom()">
+        Create Room
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
